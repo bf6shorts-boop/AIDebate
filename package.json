@@ -1,0 +1,21 @@
+{
+  "name": "ai-persona-debate-v2",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w @debate/shared && npm run build -w @debate/api && npm run build -w @debate/web",
+    "dev:api": "npm run build -w @debate/shared && npm run dev -w @debate/api",
+    "dev:web": "npm run build -w @debate/shared && npm run dev -w @debate/web",
+    "test": "npm run test -w @debate/shared && npm run test -w @debate/api && npm run test -w @debate/web",
+    "personas:sync": "node scripts/sync-personas.mjs",
+    "db:generate": "npm run db:generate -w @debate/api",
+    "db:migrate": "npm run db:migrate -w @debate/api",
+    "db:seed": "npm run personas:sync && npm run db:seed -w @debate/api"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.2"
+  }
+}

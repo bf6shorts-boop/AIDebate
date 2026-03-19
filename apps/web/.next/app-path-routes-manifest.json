@@ -1,0 +1,6 @@
+{
+  "/_not-found/page": "/_not-found",
+  "/debates/[id]/page": "/debates/[id]",
+  "/create/page": "/create",
+  "/page": "/"
+}
